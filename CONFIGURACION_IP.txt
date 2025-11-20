@@ -1,0 +1,36 @@
+===========================================
+CONFIGURACIÓN DE IP PARA DISPOSITIVO FÍSICO
+===========================================
+
+Para que la aplicación funcione en tu celular, necesitas configurar la IP de tu PC:
+
+1. ENCONTRAR LA IP DE TU PC:
+   - Abre PowerShell o CMD en Windows
+   - Ejecuta: ipconfig
+   - Busca "IPv4 Address" en la sección de tu adaptador de red (WiFi o Ethernet)
+   - Ejemplo: 192.168.1.100
+
+2. CONFIGURAR LA IP EN LA APP:
+   - Abre el archivo: app/src/main/java/com/example/ap_conexionconapi/api/RetrofitClient.java
+   - Busca la línea: private static final String BASE_URL = "http://192.168.1.100:5165";
+   - Cambia "192.168.1.100" por la IP de tu PC
+   - Guarda el archivo
+
+3. ASEGURAR QUE LA API ESTÉ CORRIENDO:
+   - Ejecuta el proyecto .NET en Visual Studio
+   - Verifica que esté corriendo en: http://localhost:5165
+   - Asegúrate de que el firewall de Windows permita conexiones en el puerto 5165
+
+4. CONECTAR EL CELULAR:
+   - Tu celular y tu PC deben estar en la misma red WiFi
+   - Abre la app en tu celular
+   - Los datos deberían cargarse automáticamente desde la API
+
+5. FUNCIONAMIENTO SIN INTERNET:
+   - Si no hay conexión a la API, la app cargará los datos guardados localmente en SQLite
+   - Los datos se guardan automáticamente cuando hay conexión
+   - Puedes crear, editar y eliminar productos incluso sin internet (se guardan localmente)
+
+NOTA: Si usas un emulador Android, cambia la URL a: "http://10.0.2.2:5165"
+
+
